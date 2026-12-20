@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Intelligent Context-Aware Spell Checker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main class="container">
+
+    <header class="page-header">
+        <h1>Intelligent Context-Aware Spell Checker</h1>
+        <p>
+            Dictionary-based candidate generation combined
+            with contextual NLP ranking.
+        </p>
+    </header>
+
+    <section class="card">
+        <h2>Enter Your Text</h2>
+
+        <label for="inputText">
+            Text to analyze
+        </label>
+
+        <textarea
+            id="inputText"
+            rows="6"
+            maxlength="5000"
+            placeholder="Example: I want to sleap now."
+        ></textarea>
+
+        <div class="actions">
+            <button id="checkButton" type="button">
+                Check Spelling
+            </button>
+
+            <button id="resetButton"
+                    type="button"
+                    class="secondary">
+                Reset
+            </button>
+        </div>
+
+        <p id="statusMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+        <h2>Highlighted Text</h2>
+
+        <p class="help-text">
+            Highlighted words have suggested corrections.
+            Select a suggestion below to review it.
+        </p>
+
+        <div id="highlightedText"
+             class="text-preview"
+             aria-label="Highlighted spelling errors"></div>
+    </section>
+
+    <section class="card">
+        <h2>Correction Suggestions</h2>
+
+        <div id="suggestionsList"></div>
+    </section>
+
+    <section class="card">
+        <h2>Corrected Text Preview</h2>
+
+        <p class="help-text">
+            Only corrections you accept will appear here.
+        </p>
+
+        <div id="correctedPreview"
+             class="text-preview"></div>
+
+        <div class="actions">
+            <button id="copyButton"
+                    type="button"
+                    class="secondary">
+                Copy Corrected Text
+            </button>
+        </div>
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>
+

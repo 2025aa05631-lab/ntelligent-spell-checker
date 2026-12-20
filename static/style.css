@@ -1,0 +1,185 @@
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1f2937;
+    background: #f3f6fb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 32px auto;
+    padding: 0 20px;
+}
+
+.page-header {
+    margin-bottom: 28px;
+}
+
+.page-header h1 {
+    color: #17365d;
+    font-size: 28px;
+}
+
+.page-header p {
+    color: #526173;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 20px;
+    color: #17365d;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: 2px solid #2563eb;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    background: #64748b;
+}
+
+button.secondary:hover {
+    background: #475569;
+}
+
+button:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+.text-preview {
+    min-height: 75px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #f8fafc;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+}
+
+.error-highlight {
+    background: #fde68a;
+    border-bottom: 2px solid #d97706;
+    padding: 2px;
+    border-radius: 3px;
+}
+
+.suggestion-card {
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #2563eb;
+    padding: 16px;
+    margin-bottom: 14px;
+    border-radius: 6px;
+}
+
+.suggestion-card h3 {
+    margin-top: 0;
+}
+
+.suggestion-card p {
+    line-height: 1.5;
+}
+
+.suggestion-card select {
+    padding: 9px;
+    min-width: 180px;
+    max-width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+}
+
+.suggestion-card .actions {
+    margin-top: 12px;
+}
+
+.suggestion-card.accepted {
+    border-left-color: #16a34a;
+    background: #f0fdf4;
+}
+
+.suggestion-card.rejected {
+    border-left-color: #64748b;
+    background: #f8fafc;
+}
+
+.help-text {
+    color: #64748b;
+    font-size: 14px;
+}
+
+#statusMessage {
+    min-height: 20px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 0 12px;
+        margin: 16px auto;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .page-header h1 {
+        font-size: 23px;
+    }
+}
