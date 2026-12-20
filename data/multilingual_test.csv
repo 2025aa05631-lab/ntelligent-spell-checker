@@ -1,0 +1,21 @@
+id,category,language,input_text,expected_text,expected_errors,error_annotations,notes
+1,hindi_correct,hi,मुझे हिंदी सीखना पसंद है।,मुझे हिंदी सीखना पसंद है।,0,[],Correct Hindi
+2,hindi_correct,hi,यह किताब बहुत अच्छी है।,यह किताब बहुत अच्छी है।,0,[],Correct Hindi
+3,hindi_correct,hi,आज मौसम अच्छा है।,आज मौसम अच्छा है।,0,[],Correct Hindi
+4,hindi_correct,hi,मैं स्कूल जा रहा हूँ।,मैं स्कूल जा रहा हूँ।,0,[],Correct Hindi
+5,hindi_correct,hi,वह रोज़ पढ़ाई करता है।,वह रोज़ पढ़ाई करता है।,0,[],Correct Hindi
+6,hindi_error,hi,मुझे हिदी सीखना पसंद है।,मुझे हिंदी सीखना पसंद है।,1,"[{""token_index"":1,""original"":""हिदी"",""expected"":""हिंदी""}]",Missing nasalization
+7,hindi_error,hi,यह कितब बहुत अच्छी है।,यह किताब बहुत अच्छी है।,1,"[{""token_index"":1,""original"":""कितब"",""expected"":""किताब""}]",Missing vowel mark
+8,hindi_error,hi,आज मोसम अच्छा है।,आज मौसम अच्छा है।,1,"[{""token_index"":1,""original"":""मोसम"",""expected"":""मौसम""}]",Incorrect vowel
+9,hindi_error,hi,मैं सकूल जा रहा हूँ।,मैं स्कूल जा रहा हूँ।,1,"[{""token_index"":1,""original"":""सकूल"",""expected"":""स्कूल""}]",Missing conjunct
+10,hindi_error,hi,वह रोज़ पढाई करता है।,वह रोज़ पढ़ाई करता है।,1,"[{""token_index"":2,""original"":""पढाई"",""expected"":""पढ़ाई""}]",Missing nukta
+11,code_mixed_correct,hi-en,मैं Python सीख रहा हूँ।,मैं Python सीख रहा हूँ।,0,[],Correct code mixing
+12,code_mixed_correct,hi-en,यह computer बहुत अच्छा है।,यह computer बहुत अच्छा है।,0,[],Correct code mixing
+13,code_mixed_correct,hi-en,मुझे machine learning पसंद है।,मुझे machine learning पसंद है।,0,[],Correct code mixing
+14,code_mixed_correct,hi-en,हम आज online class करेंगे।,हम आज online class करेंगे।,0,[],Correct code mixing
+15,code_mixed_correct,hi-en,मैं VS Code इस्तेमाल करता हूँ।,मैं VS Code इस्तेमाल करता हूँ।,0,[],Correct code mixing
+16,code_mixed_error,hi-en,मैं Pythn सीख रहा हूँ।,मैं Python सीख रहा हूँ।,1,"[{""token_index"":1,""original"":""Pythn"",""expected"":""Python""}]",English spelling error
+17,code_mixed_error,hi-en,यह computr बहुत अच्छा है।,यह computer बहुत अच्छा है।,1,"[{""token_index"":1,""original"":""computr"",""expected"":""computer""}]",English spelling error
+18,code_mixed_error,hi-en,मुझे machne learning पसंद है।,मुझे machine learning पसंद है।,1,"[{""token_index"":1,""original"":""machne"",""expected"":""machine""}]",English spelling error
+19,code_mixed_error,hi-en,हम आज onlne class करेंगे।,हम आज online class करेंगे।,1,"[{""token_index"":2,""original"":""onlne"",""expected"":""online""}]",English spelling error
+20,code_mixed_error,hi-en,मैं VS Cde इस्तेमाल करता हूँ।,मैं VS Code इस्तेमाल करता हूँ।,1,"[{""token_index"":2,""original"":""Cde"",""expected"":""Code""}]",English spelling error

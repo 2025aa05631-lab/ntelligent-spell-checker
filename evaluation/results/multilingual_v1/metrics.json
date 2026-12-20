@@ -1,0 +1,18 @@
+{
+    "version": "multilingual_v1",
+    "description": "Script-aware Hindi-English correction with Hindi vocabulary and grapheme edit distance",
+    "dataset": "multilingual_test.csv",
+    "metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "correction_accuracy": 1.0,
+        "false_correction_rate": 0.0,
+        "false_warning_rate": 0.0,
+        "unresolved_detections": 0,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "tn": 90
+    }
+}

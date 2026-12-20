@@ -1,0 +1,31 @@
+id,category,input_text,expected_text,expected_errors,error_annotations,notes
+1,non_word,I am lerning Python.,I am learning Python.,1,"[{""token_index"":2,""original"":""lerning"",""expected"":""learning""}]",Missing character
+2,non_word,The computr is working.,The computer is working.,1,"[{""token_index"":1,""original"":""computr"",""expected"":""computer""}]",Missing character
+3,non_word,Please chek the result.,Please check the result.,1,"[{""token_index"":1,""original"":""chek"",""expected"":""check""}]",Missing character
+4,non_word,The algoritm is efficient.,The algorithm is efficient.,1,"[{""token_index"":1,""original"":""algoritm"",""expected"":""algorithm""}]",Missing character
+5,non_word,We use machne learning.,We use machine learning.,1,"[{""token_index"":2,""original"":""machne"",""expected"":""machine""}]",Missing character
+6,real_word,Please send the massage.,Please send the message.,1,"[{""token_index"":3,""original"":""massage"",""expected"":""message""}]",Contextual word confusion
+7,real_word,I will meat you tomorrow.,I will meet you tomorrow.,1,"[{""token_index"":2,""original"":""meat"",""expected"":""meet""}]",Valid word confusion
+8,real_word,She red the book yesterday.,She read the book yesterday.,1,"[{""token_index"":1,""original"":""red"",""expected"":""read""}]",Contextual word confusion
+9,real_word,Please right your name.,Please write your name.,1,"[{""token_index"":1,""original"":""right"",""expected"":""write""}]",Valid word confusion
+10,real_word,The whether is pleasant.,The weather is pleasant.,1,"[{""token_index"":1,""original"":""whether"",""expected"":""weather""}]",Valid word confusion
+11,correct,I am learning Python.,I am learning Python.,0,[],Correct sentence
+12,correct,The computer is working.,The computer is working.,0,[],Correct sentence
+13,correct,Please check the result.,Please check the result.,0,[],Correct sentence
+14,correct,We use machine learning.,We use machine learning.,0,[],Correct sentence
+15,correct,The weather is pleasant.,The weather is pleasant.,0,[],Correct sentence
+16,multiple,The computr has an eror.,The computer has an error.,2,"[{""token_index"":1,""original"":""computr"",""expected"":""computer""},{""token_index"":4,""original"":""eror"",""expected"":""error""}]",Two errors
+17,multiple,I am lerning Pythn.,I am learning Python.,2,"[{""token_index"":2,""original"":""lerning"",""expected"":""learning""},{""token_index"":3,""original"":""Pythn"",""expected"":""Python""}]",Two errors
+18,multiple,Please chek the algoritm.,Please check the algorithm.,2,"[{""token_index"":1,""original"":""chek"",""expected"":""check""},{""token_index"":3,""original"":""algoritm"",""expected"":""algorithm""}]",Two errors
+19,multiple,The machne is runing.,The machine is running.,2,"[{""token_index"":1,""original"":""machne"",""expected"":""machine""},{""token_index"":3,""original"":""runing"",""expected"":""running""}]",Two errors
+20,multiple,We are bilding a modle.,We are building a model.,2,"[{""token_index"":2,""original"":""bilding"",""expected"":""building""},{""token_index"":4,""original"":""modle"",""expected"":""model""}]",Two errors
+21,domain,PyTorch supports deep learning.,PyTorch supports deep learning.,0,[],Technical vocabulary
+22,domain,TensorFlow is a machine learning framework.,TensorFlow is a machine learning framework.,0,[],Technical vocabulary
+23,domain,NumPy provides numerical arrays.,NumPy provides numerical arrays.,0,[],Technical vocabulary
+24,domain,Transformers are used in NLP.,Transformers are used in NLP.,0,[],Technical vocabulary
+25,domain,Scikit-learn supports classification.,Scikit-learn supports classification.,0,[],Technical vocabulary
+26,punctuation,"Helo, world!","Hello, world!",1,"[{""token_index"":0,""original"":""Helo"",""expected"":""Hello""}]",Preserve punctuation
+27,punctuation,Please chek this!,Please check this!,1,"[{""token_index"":1,""original"":""chek"",""expected"":""check""}]",Preserve exclamation
+28,punctuation,The computr works.,The computer works.,1,"[{""token_index"":1,""original"":""computr"",""expected"":""computer""}]",Preserve period
+29,punctuation,Is the algoritm correct?,Is the algorithm correct?,1,"[{""token_index"":2,""original"":""algoritm"",""expected"":""algorithm""}]",Preserve question mark
+30,punctuation,"Python, Java and C++ are popular.","Python, Java and C++ are popular.",0,[],Technical punctuation

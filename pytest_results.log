@@ -1,0 +1,233 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/siva/Learn/MTech/Semister 3/NLP Application/Assignment1/intelligent-spell-checker/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/siva/Learn/MTech/Semister 3/NLP Application/Assignment1/intelligent-spell-checker
+collecting ... collected 116 items
+
+tests/test_api.py::test_check_valid_request PASSED                       [  0%]
+tests/test_api.py::test_empty_text PASSED                                [  1%]
+tests/test_api.py::test_missing_text PASSED                              [  2%]
+tests/test_api.py::test_invalid_text_type PASSED                         [  3%]
+tests/test_api.py::test_non_json_request PASSED                          [  4%]
+tests/test_api.py::test_invalid_json_body PASSED                         [  5%]
+tests/test_api.py::test_text_too_long PASSED                             [  6%]
+tests/test_api.py::test_method_not_allowed PASSED                        [  6%]
+tests/test_api.py::test_api_with_real_engine PASSED                      [  7%]
+tests/test_api.py::test_api_hindi_correction PASSED                      [  8%]
+tests/test_api.py::test_api_code_mixed_correction PASSED                 [  9%]
+tests/test_api.py::test_api_english_regression PASSED                    [ 10%]
+tests/test_baseline.py::test_lexical_score 
+-------------------------------- live log call ---------------------------------
+DEBUG    test_baseline:test_baseline.py:27 Lexical score: 0.4520
+PASSED                                                                   [ 11%]
+tests/test_baseline.py::test_baseline_correction 
+-------------------------------- live log call ---------------------------------
+DEBUG    test_baseline:test_baseline.py:54 Correction: programing -> programming
+PASSED                                                                   [ 12%]
+tests/test_baseline.py::test_valid_word_preserved PASSED                 [ 12%]
+tests/test_baseline.py::test_repeated_word_positions PASSED              [ 13%]
+tests/test_baseline.py::test_empty_input PASSED                          [ 14%]
+tests/test_baseline.py::test_invalid_top_k PASSED                        [ 15%]
+tests/test_candidates.py::test_edit_distance_1 
+-------------------------------- live log call ---------------------------------
+DEBUG    test_candidates:test_candidates.py:23 Edit distance 1 candidate count: 181
+PASSED                                                                   [ 16%]
+tests/test_candidates.py::test_candidate_generation 
+-------------------------------- live log call ---------------------------------
+DEBUG    test_candidates:test_candidates.py:42 Candidates for programing: ['programming']
+PASSED                                                                   [ 17%]
+tests/test_candidates.py::test_unknown_word_not_added PASSED             [ 18%]
+tests/test_candidates.py::test_invalid_distance PASSED                   [ 18%]
+tests/test_candidates.py::test_nearest_strategy 
+-------------------------------- live log call ---------------------------------
+DEBUG    test_candidates:test_candidates.py:81 Nearest candidates: ['programming']
+PASSED                                                                   [ 19%]
+tests/test_candidates.py::test_all_strategy 
+-------------------------------- live log call ---------------------------------
+DEBUG    test_candidates:test_candidates.py:113 Nearest: ['bat']
+DEBUG    test_candidates:test_candidates.py:114 All: ['bat', 'boat']
+PASSED                                                                   [ 20%]
+tests/test_candidates.py::test_all_strategy_distance_one PASSED          [ 21%]
+tests/test_candidates.py::test_invalid_strategy PASSED                   [ 22%]
+tests/test_context.py::test_ngram_counts 
+-------------------------------- live log call ---------------------------------
+DEBUG    test_context:test_context.py:23 ===== TRAINING CORPUS =====
+DEBUG    test_context:test_context.py:26 Sentence 1: I want to learn Python
+DEBUG    test_context:test_context.py:26 Sentence 2: I want to learn Java
+DEBUG    test_context:test_context.py:26 Sentence 3: I want to learn Python
+DEBUG    test_context:test_context.py:26 Sentence 4: I want to eat pizza
+DEBUG    test_context:test_context.py:29 ===== VOCABULARY =====
+DEBUG    test_context:test_context.py:31 Vocabulary size: 8
+DEBUG    test_context:test_context.py:36 Vocabulary: ['eat', 'i', 'java', 'learn', 'pizza', 'python', 'to', 'want']
+DEBUG    test_context:test_context.py:42 ===== TRIGRAM COUNTS =====
+DEBUG    test_context:test_context.py:45 ('i', 'want', 'to') : 4
+DEBUG    test_context:test_context.py:45 ('to', 'eat', 'pizza') : 1
+DEBUG    test_context:test_context.py:45 ('to', 'learn', 'java') : 1
+DEBUG    test_context:test_context.py:45 ('to', 'learn', 'python') : 2
+DEBUG    test_context:test_context.py:45 ('want', 'to', 'eat') : 1
+DEBUG    test_context:test_context.py:45 ('want', 'to', 'learn') : 3
+DEBUG    test_context:test_context.py:48 ===== CONTEXT COUNTS =====
+DEBUG    test_context:test_context.py:51 ('i', 'want') : 4
+DEBUG    test_context:test_context.py:51 ('to', 'eat') : 1
+DEBUG    test_context:test_context.py:51 ('to', 'learn') : 3
+DEBUG    test_context:test_context.py:51 ('want', 'to') : 4
+PASSED                                                                   [ 23%]
+tests/test_context.py::test_smoothed_probability 
+-------------------------------- live log call ---------------------------------
+DEBUG    test_context:test_context.py:98 ===== SMOOTHED PROBABILITIES =====
+DEBUG    test_context:test_context.py:99 P(learn | want to) = 0.3333
+DEBUG    test_context:test_context.py:100 P(eat | want to) = 0.1667
+DEBUG    test_context:test_context.py:101 P(java | want to) = 0.0833
+PASSED                                                                   [ 24%]
+tests/test_context.py::test_ngram_backoff 
+-------------------------------- live log call ---------------------------------
+DEBUG    test_context:test_context.py:138 ===== N-GRAM BACKOFF =====
+DEBUG    test_context:test_context.py:139 Trigram probability: 0.3333
+DEBUG    test_context:test_context.py:140 Bigram probability: 0.3333
+DEBUG    test_context:test_context.py:141 Unigram probability: 0.1429
+PASSED                                                                   [ 25%]
+tests/test_context.py::test_contextual_candidate_scoring 
+-------------------------------- live log call ---------------------------------
+DEBUG    test_context:test_context.py:175 ===== CONTEXTUAL CANDIDATE SCORING =====
+DEBUG    test_context:test_context.py:176 Sleep score: -1.1757
+DEBUG    test_context:test_context.py:177 Eat score: -2.1242
+PASSED                                                                   [ 25%]
+tests/test_context.py::test_context_tokenization_with_punctuation PASSED [ 26%]
+tests/test_context.py::test_context_scoring_with_punctuation PASSED      [ 27%]
+tests/test_context.py::test_context_evidence PASSED                      [ 28%]
+tests/test_correction_engine.py::test_non_word_correction 
+-------------------------------- live log call ---------------------------------
+DEBUG    test_correction_engine:test_correction_engine.py:50 ===== NON-WORD CORRECTION =====
+DEBUG    test_correction_engine:test_correction_engine.py:53 sleap -> sleep (non_word)
+PASSED                                                                   [ 29%]
+tests/test_correction_engine.py::test_real_word_correction 
+-------------------------------- live log call ---------------------------------
+DEBUG    test_correction_engine:test_correction_engine.py:131 ===== REAL-WORD DEBUG =====
+DEBUG    test_correction_engine:test_correction_engine.py:132 Candidates: ['message']
+DEBUG    test_correction_engine:test_correction_engine.py:141 Candidate=massage | Distance=0 | Lexical=0.8020 | Context=-2.1760 | Final=0.6000 | Original=True
+DEBUG    test_correction_engine:test_correction_engine.py:141 Candidate=message | Distance=1 | Lexical=0.5520 | Context=-1.5221 | Final=0.4000 | Original=False
+DEBUG    test_correction_engine:test_correction_engine.py:173 Context improvement: 0.6539
+PASSED                                                                   [ 30%]
+tests/test_correction_engine.py::test_valid_sentence_preserved PASSED    [ 31%]
+tests/test_correction_engine.py::test_empty_input PASSED                 [ 31%]
+tests/test_correction_engine.py::test_original_text_unchanged PASSED     [ 32%]
+tests/test_correction_engine.py::test_real_word_preserved_when_threshold_not_met PASSED [ 33%]
+tests/test_correction_engine.py::test_unknown_word_without_candidate PASSED [ 34%]
+tests/test_correction_engine.py::test_no_real_word_correction_without_evidence PASSED [ 35%]
+tests/test_dictionary.py::test_dictionary_loading 
+-------------------------------- live log call ---------------------------------
+DEBUG    test_dictionary:test_dictionary.py:14 ===== DICTIONARY CONTENTS =====
+DEBUG    test_dictionary:test_dictionary.py:15 Vocabulary size: 16
+DEBUG    test_dictionary:test_dictionary.py:16 Words: ['computer', 'eat', 'hello', 'learning', 'machine', 'manager', 'massage', 'message', 'program', 'programming', 'python', 'received', 'sleep', 'to', 'want', 'world']
+PASSED                                                                   [ 36%]
+tests/test_dictionary.py::test_dictionary_normalization PASSED           [ 37%]
+tests/test_dictionary.py::test_unknown_word PASSED                       [ 37%]
+tests/test_dictionary.py::test_default_frequency PASSED                  [ 38%]
+tests/test_dictionary.py::test_custom_vocabulary 
+-------------------------------- live log call ---------------------------------
+DEBUG    test_dictionary:test_dictionary.py:60 ===== CUSTOM VOCABULARY =====
+DEBUG    test_dictionary:test_dictionary.py:61 Vocabulary size: 19
+DEBUG    test_dictionary:test_dictionary.py:62 TensorFlow frequency: 5
+PASSED                                                                   [ 39%]
+tests/test_dictionary.py::test_learn_frequencies 
+-------------------------------- live log call ---------------------------------
+DEBUG    test_dictionary:test_dictionary.py:85 ===== LEARNED FREQUENCIES =====
+DEBUG    test_dictionary:test_dictionary.py:86 Python frequency: 3
+PASSED                                                                   [ 40%]
+tests/test_evaluate.py::test_correct_prediction PASSED                   [ 41%]
+tests/test_evaluate.py::test_unresolved_prediction PASSED                [ 42%]
+tests/test_evaluate.py::test_false_correction PASSED                     [ 43%]
+tests/test_evaluate.py::test_repeated_error_occurrences PASSED           [ 43%]
+tests/test_evaluate.py::test_evaluate_model PASSED                       [ 44%]
+tests/test_evaluate.py::test_baseline_adapter PASSED                     [ 45%]
+tests/test_evaluation_data.py::test_english_dataset_structure PASSED     [ 46%]
+tests/test_evaluation_data.py::test_error_annotations PASSED             [ 47%]
+tests/test_metrics.py::test_correct_detection_and_correction PASSED      [ 48%]
+tests/test_metrics.py::test_wrong_correction PASSED                      [ 49%]
+tests/test_metrics.py::test_unresolved_detection PASSED                  [ 50%]
+tests/test_metrics.py::test_missed_error PASSED                          [ 50%]
+tests/test_metrics.py::test_false_correction PASSED                      [ 51%]
+tests/test_metrics.py::test_false_warning PASSED                         [ 52%]
+tests/test_metrics.py::test_correct_word_preserved PASSED                [ 53%]
+tests/test_metrics.py::test_metric_calculations PASSED                   [ 54%]
+tests/test_metrics.py::test_combine_counts PASSED                        [ 55%]
+tests/test_metrics.py::test_zero_denominators PASSED                     [ 56%]
+tests/test_multilingual.py::test_script_detection[Python-latin] PASSED   [ 56%]
+tests/test_multilingual.py::test_script_detection[hello-latin] PASSED    [ 57%]
+tests/test_multilingual.py::test_script_detection[\u0939\u093f\u0902\u0926\u0940-devanagari] PASSED [ 58%]
+tests/test_multilingual.py::test_script_detection[\u0928\u092e\u0938\u094d\u0924\u0947-devanagari] PASSED [ 59%]
+tests/test_multilingual.py::test_script_detection[Python\u0939\u093f\u0902\u0926\u0940-mixed] PASSED [ 60%]
+tests/test_multilingual.py::test_script_detection[123-neutral] PASSED    [ 61%]
+tests/test_multilingual.py::test_script_detection[hello!-latin] PASSED   [ 62%]
+tests/test_multilingual.py::test_script_detection[\u0928\u092e\u0938\u094d\u0924\u0947!-devanagari] PASSED [ 62%]
+tests/test_multilingual.py::test_script_detection[\u3053\u3093\u306b\u3061\u306f-other] PASSED [ 63%]
+tests/test_multilingual.py::test_script_detection[-neutral] PASSED       [ 64%]
+tests/test_multilingual.py::test_hindi_script PASSED                     [ 65%]
+tests/test_multilingual.py::test_latin_script PASSED                     [ 66%]
+tests/test_multilingual.py::test_invalid_input PASSED                    [ 67%]
+tests/test_multilingual.py::test_hindi_vocabulary_loading PASSED         [ 68%]
+tests/test_multilingual.py::test_hindi_vocabulary_rejects_latin PASSED   [ 68%]
+tests/test_multilingual.py::test_hindi_candidate_generation[\u0939\u093f\u0926\u0940-\u0939\u093f\u0902\u0926\u0940] PASSED [ 69%]
+tests/test_multilingual.py::test_hindi_candidate_generation[\u0915\u093f\u0924\u092c-\u0915\u093f\u0924\u093e\u092c] PASSED [ 70%]
+tests/test_multilingual.py::test_hindi_candidate_generation[\u092e\u094b\u0938\u092e-\u092e\u094c\u0938\u092e] PASSED [ 71%]
+tests/test_multilingual.py::test_hindi_candidate_generation[\u0938\u0915\u0942\u0932-\u0938\u094d\u0915\u0942\u0932] PASSED [ 72%]
+tests/test_multilingual.py::test_hindi_candidate_generation[\u092a\u0922\u093e\u0908-\u092a\u0922\u093c\u093e\u0908] PASSED [ 73%]
+tests/test_multilingual.py::test_hindi_valid_word_preserved PASSED       [ 74%]
+tests/test_multilingual.py::test_hindi_rejects_latin PASSED              [ 75%]
+tests/test_multilingual.py::test_hindi_unknown_word PASSED               [ 75%]
+tests/test_multilingual.py::test_hindi_invalid_distance PASSED           [ 76%]
+tests/test_multilingual.py::test_hindi_invalid_top_k PASSED              [ 77%]
+tests/test_multilingual.py::test_hindi_grapheme_distance PASSED          [ 78%]
+tests/test_multilingual.py::test_multilingual_hindi_correction PASSED    [ 79%]
+tests/test_multilingual.py::test_multilingual_english_correction PASSED  [ 80%]
+tests/test_multilingual.py::test_multilingual_valid_hindi PASSED         [ 81%]
+tests/test_multilingual.py::test_multilingual_positions PASSED           [ 81%]
+tests/test_multilingual.py::test_multilingual_unknown_hindi PASSED       [ 82%]
+tests/test_multilingual.py::test_hindi_conjunction_preserved PASSED      [ 83%]
+tests/test_multilingual.py::test_code_mixed_sentence_without_false_correction PASSED [ 84%]
+tests/test_multilingual_data.py::test_multilingual_dataset PASSED        [ 85%]
+tests/test_preprocessing.py::test_token_positions 
+-------------------------------- live log call ---------------------------------
+DEBUG    test_preprocessing:test_preprocessing.py:18 ===== TOKEN POSITIONS =====
+DEBUG    test_preprocessing:test_preprocessing.py:21 Index=0 Original=Helo Normalized=helo Start=0 End=4
+DEBUG    test_preprocessing:test_preprocessing.py:21 Index=1 Original=world Normalized=world Start=6 End=11
+DEBUG    test_preprocessing:test_preprocessing.py:21 Index=2 Original=Helo Normalized=helo Start=13 End=17
+DEBUG    test_preprocessing:test_preprocessing.py:21 Index=3 Original=again Normalized=again Start=18 End=23
+PASSED                                                                   [ 86%]
+tests/test_preprocessing.py::test_capitalization PASSED                  [ 87%]
+tests/test_preprocessing.py::test_contractions PASSED                    [ 87%]
+tests/test_preprocessing.py::test_repeated_words PASSED                  [ 88%]
+tests/test_preprocessing.py::test_empty_input PASSED                     [ 89%]
+tests/test_preprocessing.py::test_hindi_tokenization_debug 
+-------------------------------- live log call ---------------------------------
+DEBUG    test_preprocessing:test_preprocessing.py:95 Sentence: मुझे हिंदी सीखना पसंद है।
+DEBUG    test_preprocessing:test_preprocessing.py:98 Index=0 Word=मुझे Start=0 End=4
+DEBUG    test_preprocessing:test_preprocessing.py:98 Index=1 Word=हिंदी Start=5 End=10
+DEBUG    test_preprocessing:test_preprocessing.py:98 Index=2 Word=सीखना Start=11 End=16
+DEBUG    test_preprocessing:test_preprocessing.py:98 Index=3 Word=पसंद Start=17 End=21
+DEBUG    test_preprocessing:test_preprocessing.py:98 Index=4 Word=है Start=22 End=24
+DEBUG    test_preprocessing:test_preprocessing.py:95 Sentence: मैं Python सीख रहा हूँ।
+DEBUG    test_preprocessing:test_preprocessing.py:98 Index=0 Word=मैं Start=0 End=3
+DEBUG    test_preprocessing:test_preprocessing.py:98 Index=1 Word=Python Start=4 End=10
+DEBUG    test_preprocessing:test_preprocessing.py:98 Index=2 Word=सीख Start=11 End=14
+DEBUG    test_preprocessing:test_preprocessing.py:98 Index=3 Word=रहा Start=15 End=18
+DEBUG    test_preprocessing:test_preprocessing.py:98 Index=4 Word=हूँ Start=19 End=22
+PASSED                                                                   [ 90%]
+tests/test_preprocessing.py::test_hindi_tokenization PASSED              [ 91%]
+tests/test_preprocessing.py::test_code_mixed_tokenization PASSED         [ 92%]
+tests/test_ranking.py::test_score_normalization PASSED                   [ 93%]
+tests/test_ranking.py::test_equal_score_normalization PASSED             [ 93%]
+tests/test_ranking.py::test_contextual_ranking 
+-------------------------------- live log call ---------------------------------
+DEBUG    test_ranking:test_ranking.py:68 ===== CANDIDATE RANKING =====
+DEBUG    test_ranking:test_ranking.py:71 sleep | distance=1 | lexical=0.5320 | context=-0.9639 | normalized_context=1.0000 | final=1.0000
+DEBUG    test_ranking:test_ranking.py:71 slap | distance=1 | lexical=0.4300 | context=-2.1537 | normalized_context=0.0000 | final=0.0000
+PASSED                                                                   [ 94%]
+tests/test_ranking.py::test_original_candidate PASSED                    [ 95%]
+tests/test_ranking.py::test_invalid_weights PASSED                       [ 96%]
+tests/test_ranking.py::test_empty_candidates PASSED                      [ 97%]
+tests/test_ranking.py::test_candidate_outside_edit_distance PASSED       [ 98%]
+tests/test_vocabulary_builder.py::test_vocabulary_builder PASSED         [ 99%]
+tests/test_vocabulary_builder.py::test_invalid_frequency PASSED          [100%]
+
+============================= 116 passed in 1.28s ==============================

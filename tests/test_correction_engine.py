@@ -231,13 +231,23 @@ def test_no_real_word_correction_without_evidence():
 
     engine = create_engine()
 
+    # Ensure the original word is recognized.
+    # This forces the real-word correction path.
+    engine.dictionary.add_words(["the"])
+
+    assert engine.dictionary.is_valid_word("the")
+
     results = engine.check_text(
         "The computer is working"
     )
 
-    assert not any(
-        item.original.casefold() == "the"
-        and item.recommended == "to"
+    incorrect_corrections = [
+        item
         for item in results
-    )
+        if item.original.casefold() == "the"
+        and item.recommended == "to"
+    ]
 
+    assert incorrect_corrections == [], (
+        f"Unexpected correction: {incorrect_corrections}"
+    )

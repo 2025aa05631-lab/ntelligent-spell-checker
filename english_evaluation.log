@@ -1,0 +1,22 @@
+
+BASELINE SPELL CHECKER
+---------------------------------------------
+precision                : 0.9048
+recall                   : 0.7917
+f1_score                 : 0.8444
+correction_accuracy      : 0.4583
+false_correction_rate    : 0.0198
+false_warning_rate       : 0.0000
+Unresolved detections: 0
+
+INTELLIGENT SPELL CHECKER
+---------------------------------------------
+precision                : 0.9048
+recall                   : 0.7917
+f1_score                 : 0.8444
+correction_accuracy      : 0.4583
+false_correction_rate    : 0.0198
+false_warning_rate       : 0.0000
+Unresolved detections: 0
+
+Evaluation reports saved to: /Users/siva/Learn/MTech/Semister 3/NLP Application/Assignment1/intelligent-spell-checker/evaluation/results

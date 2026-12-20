@@ -1,0 +1,13 @@
+model,category,precision,recall,f1_score,correction_accuracy,false_correction_rate,false_warning_rate,unresolved_detections,tp,fp,fn,tn
+baseline,non_word,1.0,1.0,1.0,0.6,0.0,0.0,0,5,0,0,15
+baseline,real_word,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,5,17
+baseline,correct,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0,20
+baseline,multiple,1.0,1.0,1.0,0.6,0.0,0.0,0,10,0,0,12
+baseline,domain,0.0,0.0,0.0,0.0,0.043478260869565216,0.0,0,0,1,0,22
+baseline,punctuation,0.8,1.0,0.8888888888888888,0.5,0.07142857142857142,0.0,0,4,1,0,13
+intelligent,non_word,1.0,1.0,1.0,0.6,0.0,0.0,0,5,0,0,15
+intelligent,real_word,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,5,17
+intelligent,correct,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0,20
+intelligent,multiple,1.0,1.0,1.0,0.6,0.0,0.0,0,10,0,0,12
+intelligent,domain,0.0,0.0,0.0,0.0,0.043478260869565216,0.0,0,0,1,0,22
+intelligent,punctuation,0.8,1.0,0.8888888888888888,0.5,0.07142857142857142,0.0,0,4,1,0,13
